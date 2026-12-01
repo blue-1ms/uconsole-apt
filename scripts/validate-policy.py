@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
+import tempfile
 from pathlib import Path
 
 
@@ -195,27 +197,24 @@ def main() -> int:
                 f"user-facing documentation must be English: {path.relative_to(ROOT)}"
             )
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    for required_text in (
-        "## First installation",
-        "### Quick setup",
-        "### Verified setup",
-        "trusts the repository key downloaded over HTTPS",
-        "set -eu",
+    if "## First installation" not in readme or "/main/install.sh" not in readme:
+        raise SystemExit("README must point users at the one-command installer")
+    script = ROOT / "install.sh"
+    installer = script.read_text(encoding="utf-8")
+    for expected in (
         expected_bootstrap["key_fingerprint"],
         expected_bootstrap["keyring_path"],
         expected_bootstrap["source_path"],
-        "Signing-key fingerprint mismatch",
-        "Signed-By:",
-        "Enabled: no",
-        "sudo apt-get install --yes uconsole-platform",
-        "sudo uconsole-kernel-policy-validate",
+        "apt-get install --yes --no-remove uconsole-platform",
+        "apt-get install --yes --no-remove uconsole-kernel",
     ):
-        if required_text not in readme:
-            raise SystemExit(f"README bootstrap is missing: {required_text}")
-    source_marker = "cat >\"${bootstrap_dir}/uconsole.sources\" <<'EOF'\n"
-    if source_marker not in readme:
-        raise SystemExit("README Deb822 bootstrap block is missing")
-    source_block = readme.split(source_marker, 1)[1].split("\nEOF", 1)[0]
+        if expected not in installer:
+            raise SystemExit(f"installer is missing: {expected}")
+    subprocess.run(["bash", "-n", str(script)], check=True)
+    source_block = subprocess.check_output(
+        ["bash", "-c", 'source "$1"; write_source', "bash", str(script)],
+        text=True,
+    ).strip()
     expected_source = """Types: deb
 URIs: https://blue-1ms.github.io/uconsole-apt
 Suites: stable
@@ -232,21 +231,39 @@ Architectures: arm64
 Signed-By: /usr/share/keyrings/uconsole-archive-keyring.asc
 Enabled: no"""
     if source_block != expected_source:
-        raise SystemExit("README Deb822 source differs from the package-owned source")
-    quick_section = readme.split("### Quick setup", 1)[1].split(
-        "### Verified setup", 1
-    )[0]
-    quick_source_lines = re.findall(
-        r"^\s*'([^']*)'\s*\\?$", quick_section, flags=re.MULTILINE
-    )
-    if "\n".join(quick_source_lines) != expected_source:
-        raise SystemExit(
-            "README quick-setup source differs from the package-owned source"
+        raise SystemExit("Installer Deb822 source differs from the package-owned source")
+    def probe(command: str, *args: str) -> subprocess.CompletedProcess:
+        return subprocess.run(
+            ["bash", "-c", 'source "$1"; shift; ' + command, "bash", str(script), *args],
+            text=True, capture_output=True,
         )
-    if (
-        "wget -qO- " + expected_bootstrap["key_url"]
-    ) not in quick_section:
-        raise SystemExit("README quick setup does not download the pinned key URL")
+
+    for os_id, version, arch, hardware, state in (
+        ("debian", "26.04", "arm64", "clockworkpi,uconsole-cm4", "good"),
+        ("ubuntu", "24.04", "arm64", "clockworkpi,uconsole-cm4", "good"),
+        ("ubuntu", "26.04", "amd64", "clockworkpi,uconsole-cm4", "good"),
+        ("ubuntu", "26.04", "arm64", "raspberrypi,4-compute-module", "good"),
+        ("ubuntu", "26.04", "arm64", "clockworkpi,uconsole-cm4", "trying"),
+    ):
+        if probe('check_target "$@"', os_id, version, arch, hardware, state).returncode != 1:
+            raise SystemExit("installer accepted an unsupported target")
+    if probe('check_target "$@"', "ubuntu", "26.04", "arm64",
+             "clockworkpi,uconsole-cm4", "good").returncode:
+        raise SystemExit("installer rejected a supported target")
+    with tempfile.TemporaryDirectory() as directory:
+        fixture = Path(directory)
+        requested, existing = fixture / "requested", fixture / "existing"
+        requested.write_text("stable")
+        existing.write_text("candidate")
+        if probe('check_existing "$@"', str(requested), str(existing)).returncode != 1:
+            raise SystemExit("installer accepted conflicting configuration")
+        if existing.read_text() != "candidate":
+            raise SystemExit("installer rewrote conflicting configuration")
+        fake_gpg = 'gpg() { printf "%s\\n" "pub:::::::::" "fpr:::::::::$KEY:"; };'
+        for key, expected_rc in ((expected_bootstrap["key_fingerprint"], 0), ("wrong", 1)):
+            command = fake_gpg + ' KEY=$1 verify_key dummy dummy'
+            if probe(command, key).returncode != expected_rc:
+                raise SystemExit("installer did not enforce its signing-key fingerprint")
     print("uConsole APT release policy validation passed")
     return 0
 

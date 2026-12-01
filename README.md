@@ -10,124 +10,22 @@ offline repository bundles for auditing and manual recovery.
 
 ## First installation
 
-These instructions assume that the machine has never used this repository. They are supported
-only on the Ubuntu 26.04 arm64 uConsole CM4 Lite image.
-
-### Quick setup
-
-This is the shortest supported setup. It trusts the repository key downloaded over HTTPS but
-still scopes that key to this repository; it does not add the key to APT's global trust store.
+On a bootable Ubuntu 26.04 arm64 uConsole CM4 Lite with a known-good A/B slot,
+run this in a terminal. No existing uConsole APT source is required.
 
 ```bash
-wget -qO- https://blue-1ms.github.io/uconsole-apt/uconsole-archive-keyring.asc \
-  | sudo tee /usr/share/keyrings/uconsole-archive-keyring.asc >/dev/null
-
-printf '%s\n' \
-  'Types: deb' \
-  'URIs: https://blue-1ms.github.io/uconsole-apt' \
-  'Suites: stable' \
-  'Components: main' \
-  'Architectures: arm64' \
-  'Signed-By: /usr/share/keyrings/uconsole-archive-keyring.asc' \
-  'Enabled: yes' \
-  '' \
-  'Types: deb' \
-  'URIs: https://blue-1ms.github.io/uconsole-apt' \
-  'Suites: candidate' \
-  'Components: main' \
-  'Architectures: arm64' \
-  'Signed-By: /usr/share/keyrings/uconsole-archive-keyring.asc' \
-  'Enabled: no' \
-  | sudo tee /etc/apt/sources.list.d/uconsole.sources >/dev/null
-
-sudo apt update
-sudo apt install uconsole-platform
-sudo uconsole-kernel-policy-validate
-sudo apt install uconsole-kernel uconsole-plymouth-theme
-sudo reboot
+installer=$(mktemp) && wget --https-only -O "$installer" https://raw.githubusercontent.com/blue-1ms/uconsole-apt/main/install.sh && sudo bash "$installer"
 ```
 
-Allow the one or two automatic restarts required by `piboot-try`. Do not power off the device
-while the new slot is being validated.
+This trusts the installer served by this repository over HTTPS. To review it
+first, download it without the `sudo bash` step. The installer checks the
+hardware and OS, verifies the pinned APT key fingerprint, and installs the
+stable platform and kernel. It does not reboot or install the optional theme.
 
-### Verified setup
-
-Use this procedure when you want to verify the complete signing-key fingerprint before installing
-the repository configuration.
-
-Install the bootstrap tools and confirm the architecture:
-
-```bash
-sudo apt-get update
-sudo apt-get install --yes ca-certificates curl gpg
-test "$(dpkg --print-architecture)" = arm64
-```
-
-Download the public key, verify its full fingerprint, and install a key and Deb822 source that
-are scoped only to this repository. Run the complete block as one operation:
-
-```bash
-(
-set -eu
-repo_url="https://blue-1ms.github.io/uconsole-apt"
-expected_fingerprint="79C0DBFA56EDF5B9E0F807CE8E817BEBC6F4DA87"
-bootstrap_dir="$(mktemp -d)"
-trap 'rm -rf "${bootstrap_dir}"' EXIT
-export GNUPGHOME="${bootstrap_dir}/gnupg"
-install -d -m 0700 "${GNUPGHOME}"
-curl --fail --silent --show-error --location \
-  "${repo_url}/uconsole-archive-keyring.asc" \
-  --output "${bootstrap_dir}/uconsole-archive-keyring.asc"
-actual_fingerprint="$(
-  gpg --batch --show-keys --with-colons \
-    "${bootstrap_dir}/uconsole-archive-keyring.asc" |
-    awk -F: '$1 == "fpr" { print $10; exit }'
-)"
-if [ "${actual_fingerprint}" != "${expected_fingerprint}" ]; then
-  echo "Signing-key fingerprint mismatch; repository was not configured." >&2
-  exit 1
-fi
-sudo install -o root -g root -m 0644 \
-  "${bootstrap_dir}/uconsole-archive-keyring.asc" \
-  /usr/share/keyrings/uconsole-archive-keyring.asc
-cat >"${bootstrap_dir}/uconsole.sources" <<'EOF'
-Types: deb
-URIs: https://blue-1ms.github.io/uconsole-apt
-Suites: stable
-Components: main
-Architectures: arm64
-Signed-By: /usr/share/keyrings/uconsole-archive-keyring.asc
-Enabled: yes
-
-Types: deb
-URIs: https://blue-1ms.github.io/uconsole-apt
-Suites: candidate
-Components: main
-Architectures: arm64
-Signed-By: /usr/share/keyrings/uconsole-archive-keyring.asc
-Enabled: no
-EOF
-sudo install -o root -g root -m 0644 \
-  "${bootstrap_dir}/uconsole.sources" \
-  /etc/apt/sources.list.d/uconsole.sources
-sudo apt-get update
-)
-```
-
-Install the platform policy first. It adopts the exact bootstrap key and source files, protects
-the uConsole kernel from Ubuntu `linux-*-raspi` meta-packages, and installs the A/B validator.
-Then install the stable kernel and optional Plymouth theme:
-
-```bash
-sudo apt-get install --yes uconsole-platform
-sudo uconsole-kernel-policy-validate
-sudo apt-get install --yes uconsole-kernel uconsole-plymouth-theme
-sudo reboot
-```
-
-Allow the one or two automatic restarts required by `piboot-try`. Do not power off the device
-while the new slot is being validated. See [the bootstrap guide](docs/bootstrap.md) for trust,
-verification, and recovery details.
+After a successful install, reboot when ready. Allow the automatic A/B trial
+to finish without disconnecting power. This installer is not an SD image
+writer; start with a supported uConsole image if the console has no working OS.
+See [troubleshooting and recovery](docs/bootstrap.md).
 
 ## Updating an existing installation
 
@@ -195,6 +93,11 @@ Kernel-only releases never run image compose, mounted-image, GNOME or first-boot
 Platform-only releases do not repeat unchanged kernel modules, headers or vermagic checks.
 
 ## Release status
+
+The signed APT index is authoritative for the version installed by the
+one-command installer. The older `7.1.4-stable` transaction
+(`7.1.4-1001-uconsole`, platform `0.1.20`) remains in the
+[release history](docs/releases/7.1.4-stable.md).
 
 - `candidate`: signed immutable bytes awaiting the complete CM4 hardware checklist.
 - `stable`: the exact candidate bytes after hardware, A/B promote, controlled fallback, and FAT
