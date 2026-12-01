@@ -5,32 +5,32 @@ Origin: blue-1ms-uconsole
 Label: uConsole Ubuntu
 Suite: candidate
 Codename: candidate
-Date: Mon, 30 Nov 2026 23:48:45 UTC
+Date: Tue, 01 Dec 2026 05:19:02 UTC
 Architectures: arm64
 Components: main
 Description: Signed uConsole CM4 Lite kernel and platform packages
 MD5Sum:
- 46acff2f832ca98f7cbf21e526530a05 6380 main/binary-arm64/Packages
- 981e36b6990607fc71b42e9fecf836e1 2123 main/binary-arm64/Packages.gz
+ 907dd452cf1a3c8cf603a46e24ba32ce 6380 main/binary-arm64/Packages
+ 373aba72ac04ddf6cc2d64c30ee14b97 2121 main/binary-arm64/Packages.gz
  321ce3af1ea9a6a2a14db56402ab2843 171 main/binary-arm64/Release
- f4082a68f7eb9ba342189f7ef1e711ac 3302823 main/Contents-arm64
- a30a275521aa0433d03b1e21f829614d 171781 main/Contents-arm64.gz
+ adef4b723e3cc77d8f68a501b2f95eb3 3221494 main/Contents-arm64
+ 5feb607b7b8b64397fad7c69ff97f5dc 168088 main/Contents-arm64.gz
 SHA1:
- 1ab3fa67da244b6498f602c430ce0bc6614ebe82 6380 main/binary-arm64/Packages
- a22724e967d4e8b4a3c9ee1fd8ff4116ffd54b63 2123 main/binary-arm64/Packages.gz
+ 1255322cea1f7ba4ca998894ec75f22b5e9ebbc0 6380 main/binary-arm64/Packages
+ 3818f28b40b18838b4da89b2b7c1ce61350629d6 2121 main/binary-arm64/Packages.gz
  d59d8477accc7e9cfdcb7d1a441cd23a6277b250 171 main/binary-arm64/Release
- fbdd5ca07202e129bdca568cb07e03f0c9014779 3302823 main/Contents-arm64
- dc0e155aac67170b979ab9f531467ecf1716e422 171781 main/Contents-arm64.gz
+ dee4af447343eb0b38299ab5e4b7f2dcffe63dcf 3221494 main/Contents-arm64
+ 58268b95c56f782b32b00915d533ad2799444be0 168088 main/Contents-arm64.gz
 SHA256:
- f67598abd729f5056abb2343e9aa3316a443641d6d7c492b6945fece83c132a8 6380 main/binary-arm64/Packages
- b381f4770c679e6da6fb37d21b3fe0bdca0d3423d107d20a78a992700a4278eb 2123 main/binary-arm64/Packages.gz
+ 585263eaf0805bddd5713509308b806b4b6adb1b060fb3e14c51c9cc8244e391 6380 main/binary-arm64/Packages
+ 8185284dc404591e58ba45f976195e3f5423019ede1241e1d91e6311b22a27d8 2121 main/binary-arm64/Packages.gz
  bdc9e57e0520ae3110f1d8d01ddda967e8acdb0b0ea1698e5475981120220278 171 main/binary-arm64/Release
- 926c646a5bb0f8cb46b7449dae616021689d1e289152ea51c24b7d6d0e26dfba 3302823 main/Contents-arm64
- 646ffc94c532e09aeb90f7b46a5f9d756a2dd831e4be0e850d4d265ac6e62514 171781 main/Contents-arm64.gz
+ 1cdc6be5f2e8f7fb2c2b4be64ac45320ef767a52a142f3d5dfe8f4123b7025ec 3221494 main/Contents-arm64
+ a91777aeaeba004ffe620fa1168cdbd399bad9b674089520e08a8b4bf21a0a36 168088 main/Contents-arm64.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQR5wNv6Vu31ueD4B86OgXvrxvTahwUCaw4LXQAKCRCOgXvrxvTa
-h9yZAQDpkx7kKpzJuU3dE7/Sr/29OoU/Y51iiPIFFyHl1XLV3AD9EKzx1GrJBT1B
-v41/GczoI4k6RwMlxHH/vW4H/o3qKw0=
-=k57V
+iHUEARYKAB0WIQR5wNv6Vu31ueD4B86OgXvrxvTahwUCaw5YxgAKCRCOgXvrxvTa
+h93jAP90SMb2D3lRIKnmWwGdXQHk6z7hLCWzJoEKEmzm+hcxfQEAw97pYhwyZtLC
+o6DGoCewYTcFMTm95PxiJpkkWMMraQI=
+=RN5p
 -----END PGP SIGNATURE-----

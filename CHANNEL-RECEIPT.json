@@ -1,57 +1,57 @@
 {
   "kernel_bundle": {
-    "filename": "uconsole-apt-repository-6.18.65-candidate.02.tar.zst",
-    "sha256": "8b389cdf76cdbfca14d05d636b2638fd5744eb5ae735db9ccf2ea92f76188169"
+    "filename": "uconsole-apt-repository-6.18.65-candidate.03.tar.zst",
+    "sha256": "9dab87d380b1c8054b685830aea12f1a072b36ee892663a2c472d26b58034899"
   },
-  "manifest_sha256": "c5abdc2dc08c68daf4f630133bdf269ebd487ffc5b90e7c615269e1348fe2bca",
+  "manifest_sha256": "aa78219f16b599ce2c3ef5ea2dc8e265837d9fba7205b6b231417b178a7f3154",
   "packages": [
     {
       "architecture": "arm64",
-      "package": "linux-buildinfo-6.18.65-1003-uconsole",
-      "path": "pool/main/l/linux-uconsole/linux-buildinfo-6.18.65-1003-uconsole_6.18.65-1003.1.uconsole.1_arm64.deb",
-      "sha256": "92d41cd718869a7f33d1e276c1fa0b2a37216c593c2c57d45e1e93a5391b0d3f",
-      "size": 334402,
-      "version": "1:6.18.65-1003.1.uconsole.1"
+      "package": "linux-buildinfo-6.18.65-1004-uconsole",
+      "path": "pool/main/l/linux-uconsole/linux-buildinfo-6.18.65-1004-uconsole_6.18.65-1004.1.uconsole.1_arm64.deb",
+      "sha256": "71770bd017f8161a721ebe0991a621aed6ba28b2035e90161164d308ebfdab74",
+      "size": 327394,
+      "version": "1:6.18.65-1004.1.uconsole.1"
     },
     {
       "architecture": "arm64",
-      "package": "linux-headers-6.18.65-1003-uconsole",
-      "path": "pool/main/l/linux-uconsole/linux-headers-6.18.65-1003-uconsole_6.18.65-1003.1.uconsole.1_arm64.deb",
-      "sha256": "e513e3316975183dc6a4daff97720cf7d4918cf0ff928865b7971b883ab50757",
-      "size": 52996770,
-      "version": "1:6.18.65-1003.1.uconsole.1"
+      "package": "linux-headers-6.18.65-1004-uconsole",
+      "path": "pool/main/l/linux-uconsole/linux-headers-6.18.65-1004-uconsole_6.18.65-1004.1.uconsole.1_arm64.deb",
+      "sha256": "a1eddf3db58fe7287287eb6e3510fccbfe1c715d105e52eec5316ad260cfe9d8",
+      "size": 52973896,
+      "version": "1:6.18.65-1004.1.uconsole.1"
     },
     {
       "architecture": "arm64",
-      "package": "linux-image-6.18.65-1003-uconsole",
-      "path": "pool/main/l/linux-uconsole/linux-image-6.18.65-1003-uconsole_6.18.65-1003.1.uconsole.1_arm64.deb",
-      "sha256": "b08a3ad5b9a82d8e703f4386b759c4110e11460250b4e6a9e30bab5e21265b18",
-      "size": 14848958,
-      "version": "1:6.18.65-1003.1.uconsole.1"
+      "package": "linux-image-6.18.65-1004-uconsole",
+      "path": "pool/main/l/linux-uconsole/linux-image-6.18.65-1004-uconsole_6.18.65-1004.1.uconsole.1_arm64.deb",
+      "sha256": "12b0bc36bb6d6dc6cb8dc402d0bb4c7799e4272bf701da6430d5e276c156ebb2",
+      "size": 14846866,
+      "version": "1:6.18.65-1004.1.uconsole.1"
     },
     {
       "architecture": "arm64",
-      "package": "linux-modules-6.18.65-1003-uconsole",
-      "path": "pool/main/l/linux-uconsole/linux-modules-6.18.65-1003-uconsole_6.18.65-1003.1.uconsole.1_arm64.deb",
-      "sha256": "9b1ec5ba25eb68da6f24a87c694b3e8c34370fa4dfe26128eb962be56f648dd8",
-      "size": 67901728,
-      "version": "1:6.18.65-1003.1.uconsole.1"
+      "package": "linux-modules-6.18.65-1004-uconsole",
+      "path": "pool/main/l/linux-uconsole/linux-modules-6.18.65-1004-uconsole_6.18.65-1004.1.uconsole.1_arm64.deb",
+      "sha256": "d7e424f48f1f878cb5ab295606c9c03ef9c8075fd4ae640e113b9058bc58a736",
+      "size": 64796356,
+      "version": "1:6.18.65-1004.1.uconsole.1"
     },
     {
       "architecture": "arm64",
       "package": "uconsole-kernel",
-      "path": "pool/main/l/linux-uconsole/uconsole-kernel_6.18.65-1003.1.uconsole.1_arm64.deb",
-      "sha256": "e1c451140fec101169715c1e9b18112a7249d2577ea4cf2990ca4df21c5b2bf8",
+      "path": "pool/main/l/linux-uconsole/uconsole-kernel_6.18.65-1004.1.uconsole.1_arm64.deb",
+      "sha256": "ce59b06b19809e0d0c0cccf7a420da3d3db336851f99e9652e397264958e4cf3",
       "size": 1520,
-      "version": "1:6.18.65-1003.1.uconsole.1"
+      "version": "1:6.18.65-1004.1.uconsole.1"
     },
     {
       "architecture": "arm64",
       "package": "uconsole-platform",
-      "path": "pool/main/l/linux-uconsole-userspace/uconsole-platform_0.1.26_arm64.deb",
-      "sha256": "e3e49ab7036365c7e220a67751733e761e75b9a1129cedc62e74472f11cc7ea5",
-      "size": 46728,
-      "version": "0.1.26"
+      "path": "pool/main/l/linux-uconsole-userspace/uconsole-platform_0.1.27_arm64.deb",
+      "sha256": "1c8b2d5d0f6118259aca3aebdfc38cac4de01969a44251c042cf0f4f9b0e1f37",
+      "size": 46754,
+      "version": "0.1.27"
     },
     {
       "architecture": "all",

@@ -1,97 +1,97 @@
-Package: linux-buildinfo-6.18.65-1003-uconsole
+Package: linux-buildinfo-6.18.65-1004-uconsole
 Source: linux-uconsole
-Version: 1:6.18.65-1003.1.uconsole.1
+Version: 1:6.18.65-1004.1.uconsole.1
 Architecture: arm64
 Maintainer: blue-1ms <19849833+blue-1ms@users.noreply.github.com>
-Installed-Size: 2048
+Installed-Size: 2003
 Homepage: https://github.com/blue-1ms/uconsole-ubuntu-lts
 Priority: optional
 Section: kernel
-Filename: pool/main/l/linux-uconsole/linux-buildinfo-6.18.65-1003-uconsole_6.18.65-1003.1.uconsole.1_arm64.deb
-Size: 334402
-SHA256: 92d41cd718869a7f33d1e276c1fa0b2a37216c593c2c57d45e1e93a5391b0d3f
-SHA1: 59636bd76780cdd6a2935757ab9d3b654827fba6
-MD5sum: d8f10cf04b552a10f6b4a8d67ac46155
+Filename: pool/main/l/linux-uconsole/linux-buildinfo-6.18.65-1004-uconsole_6.18.65-1004.1.uconsole.1_arm64.deb
+Size: 327394
+SHA256: 71770bd017f8161a721ebe0991a621aed6ba28b2035e90161164d308ebfdab74
+SHA1: 5801bcd206100f3c6cf1ee7186e531d8a9bd8fc1
+MD5sum: fdfe2f848467cc3310c62bf3b632aed4
 Description: Build information for the uConsole kernel
  Final configuration, symbol versions, compiler identity, and source commit.
 
-Package: linux-headers-6.18.65-1003-uconsole
+Package: linux-headers-6.18.65-1004-uconsole
 Source: linux-uconsole
-Version: 1:6.18.65-1003.1.uconsole.1
+Version: 1:6.18.65-1004.1.uconsole.1
 Architecture: arm64
 Maintainer: blue-1ms <19849833+blue-1ms@users.noreply.github.com>
-Installed-Size: 260997
+Installed-Size: 260902
 Depends: make
 Homepage: https://github.com/blue-1ms/uconsole-ubuntu-lts
 Priority: optional
 Section: kernel
-Filename: pool/main/l/linux-uconsole/linux-headers-6.18.65-1003-uconsole_6.18.65-1003.1.uconsole.1_arm64.deb
-Size: 52996770
-SHA256: e513e3316975183dc6a4daff97720cf7d4918cf0ff928865b7971b883ab50757
-SHA1: 20c8f069a322402ec4d7cdf8a0569c77bec1f50f
-MD5sum: 0a71d9424e9a29ec4ec3a407a2c93f6e
+Filename: pool/main/l/linux-uconsole/linux-headers-6.18.65-1004-uconsole_6.18.65-1004.1.uconsole.1_arm64.deb
+Size: 52973896
+SHA256: a1eddf3db58fe7287287eb6e3510fccbfe1c715d105e52eec5316ad260cfe9d8
+SHA1: b26c6806b29b3c595b22c1e1721394d634e7693e
+MD5sum: 12d52d5c221cb6e3c3567e01a24ab95e
 Description: Linux kernel headers for ClockworkPi uConsole CM4 Lite
  Prepared headers and build metadata for external arm64 kernel modules.
 
-Package: linux-image-6.18.65-1003-uconsole
+Package: linux-image-6.18.65-1004-uconsole
 Source: linux-uconsole
-Version: 1:6.18.65-1003.1.uconsole.1
+Version: 1:6.18.65-1004.1.uconsole.1
 Architecture: arm64
 Maintainer: blue-1ms <19849833+blue-1ms@users.noreply.github.com>
-Installed-Size: 19102
-Depends: initramfs-tools | linux-initramfs-tool, kmod, linux-base, linux-modules-6.18.65-1003-uconsole (= 1:6.18.65-1003.1.uconsole.1), uconsole-platform (>= 0.1.25)
+Installed-Size: 19093
+Depends: initramfs-tools | linux-initramfs-tool, kmod, linux-base, linux-modules-6.18.65-1004-uconsole (= 1:6.18.65-1004.1.uconsole.1), uconsole-platform (>= 0.1.27)
 Recommends: piboot-try | flash-kernel
 Homepage: https://github.com/blue-1ms/uconsole-ubuntu-lts
 Priority: optional
 Section: kernel
-Filename: pool/main/l/linux-uconsole/linux-image-6.18.65-1003-uconsole_6.18.65-1003.1.uconsole.1_arm64.deb
-Size: 14848958
-SHA256: b08a3ad5b9a82d8e703f4386b759c4110e11460250b4e6a9e30bab5e21265b18
-SHA1: 36a68e8db26c68ea0eef7b2e15172f1fd6926739
-MD5sum: ce53ebde640cbd7acb6711c9c5e5076d
+Filename: pool/main/l/linux-uconsole/linux-image-6.18.65-1004-uconsole_6.18.65-1004.1.uconsole.1_arm64.deb
+Size: 14846866
+SHA256: 12b0bc36bb6d6dc6cb8dc402d0bb4c7799e4272bf701da6430d5e276c156ebb2
+SHA1: bb887bfb310322643cdaebe7bec3096b4e2c1031
+MD5sum: 44eb0b2664c460359172d09263fd5b1c
 Description: Linux kernel image for ClockworkPi uConsole CM4 Lite
  Versioned kernel image, CM4 device tree, and reviewed uConsole overlays.
  Boot firmware updates are delegated to the installed kernel hook provider.
 
-Package: linux-modules-6.18.65-1003-uconsole
+Package: linux-modules-6.18.65-1004-uconsole
 Source: linux-uconsole
-Version: 1:6.18.65-1003.1.uconsole.1
+Version: 1:6.18.65-1004.1.uconsole.1
 Architecture: arm64
 Maintainer: blue-1ms <19849833+blue-1ms@users.noreply.github.com>
-Installed-Size: 402081
+Installed-Size: 380490
 Depends: kmod
 Homepage: https://github.com/blue-1ms/uconsole-ubuntu-lts
 Priority: optional
 Section: kernel
-Filename: pool/main/l/linux-uconsole/linux-modules-6.18.65-1003-uconsole_6.18.65-1003.1.uconsole.1_arm64.deb
-Size: 67901728
-SHA256: 9b1ec5ba25eb68da6f24a87c694b3e8c34370fa4dfe26128eb962be56f648dd8
-SHA1: 9b6cd351e0c8353f10d98ffc95512152919fb44b
-MD5sum: 1e180aec5d1aab8afd947001548c477a
+Filename: pool/main/l/linux-uconsole/linux-modules-6.18.65-1004-uconsole_6.18.65-1004.1.uconsole.1_arm64.deb
+Size: 64796356
+SHA256: d7e424f48f1f878cb5ab295606c9c03ef9c8075fd4ae640e113b9058bc58a736
+SHA1: 683fcac6b16073790903af90b46dbd4a3fb0a76c
+MD5sum: 114e63b38f8dc4515dce496d353ea273
 Description: Linux kernel modules for ClockworkPi uConsole CM4 Lite
  Versioned modules and dependency metadata for the uConsole kernel.
 
 Package: uconsole-kernel
 Source: linux-uconsole
-Version: 1:6.18.65-1003.1.uconsole.1
+Version: 1:6.18.65-1004.1.uconsole.1
 Architecture: arm64
 Maintainer: blue-1ms <19849833+blue-1ms@users.noreply.github.com>
 Installed-Size: 8
-Depends: linux-image-6.18.65-1003-uconsole (= 1:6.18.65-1003.1.uconsole.1), linux-modules-6.18.65-1003-uconsole (= 1:6.18.65-1003.1.uconsole.1), linux-headers-6.18.65-1003-uconsole (= 1:6.18.65-1003.1.uconsole.1), linux-buildinfo-6.18.65-1003-uconsole (= 1:6.18.65-1003.1.uconsole.1), uconsole-platform (>= 0.1.25)
+Depends: linux-image-6.18.65-1004-uconsole (= 1:6.18.65-1004.1.uconsole.1), linux-modules-6.18.65-1004-uconsole (= 1:6.18.65-1004.1.uconsole.1), linux-headers-6.18.65-1004-uconsole (= 1:6.18.65-1004.1.uconsole.1), linux-buildinfo-6.18.65-1004-uconsole (= 1:6.18.65-1004.1.uconsole.1), uconsole-platform (>= 0.1.27)
 Homepage: https://github.com/blue-1ms/uconsole-ubuntu-lts
 Priority: optional
 Section: kernel
-Filename: pool/main/l/linux-uconsole/uconsole-kernel_6.18.65-1003.1.uconsole.1_arm64.deb
+Filename: pool/main/l/linux-uconsole/uconsole-kernel_6.18.65-1004.1.uconsole.1_arm64.deb
 Size: 1520
-SHA256: e1c451140fec101169715c1e9b18112a7249d2577ea4cf2990ca4df21c5b2bf8
-SHA1: 5dd5f76449ddf02ca690be9a9386fa5467064af4
-MD5sum: 27bed5c2f35718a57a845e346659a399
+SHA256: ce59b06b19809e0d0c0cccf7a420da3d3db336851f99e9652e397264958e4cf3
+SHA1: 95ae8d918442bbaea22ebed69f95627dc4485714
+MD5sum: 25179f1dc78192c9bf64d34db2a94e9a
 Description: Complete uConsole kernel package set
  Pulls in the versioned image, modules, headers, and build information.
 
 Package: uconsole-platform
 Source: linux-uconsole-userspace
-Version: 0.1.26
+Version: 0.1.27
 Architecture: arm64
 Maintainer: blue-1ms <19849833+blue-1ms@users.noreply.github.com>
 Installed-Size: 241
@@ -99,11 +99,11 @@ Depends: accountsservice, adduser, ca-certificates, gnupg, gpgv, linux-firmware-
 Homepage: https://github.com/blue-1ms/uconsole-ubuntu-lts
 Priority: optional
 Section: admin
-Filename: pool/main/l/linux-uconsole-userspace/uconsole-platform_0.1.26_arm64.deb
-Size: 46728
-SHA256: e3e49ab7036365c7e220a67751733e761e75b9a1129cedc62e74472f11cc7ea5
-SHA1: cf6c6b714f6a8c044e3eb07f93ce7ebd46e22722
-MD5sum: 756dedd1f0daeb54c30dc061f9f83b06
+Filename: pool/main/l/linux-uconsole-userspace/uconsole-platform_0.1.27_arm64.deb
+Size: 46754
+SHA256: 1c8b2d5d0f6118259aca3aebdfc38cac4de01969a44251c042cf0f4f9b0e1f37
+SHA1: a8c3796a9637027ba5eef0af6f49424b5e0866f2
+MD5sum: 9bc141056689ca8db84c0d428bc1eee7
 Description: uConsole CM4 platform userspace integration
  Installs non-kernel platform helpers, generic device access setup, the
  post-OEM first-administrator detector, speaker/headphone GPIO routing, and
