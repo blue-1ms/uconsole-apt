@@ -95,7 +95,10 @@ Platform-only releases do not repeat unchanged kernel modules, headers or vermag
 ## Release status
 
 The signed APT index is authoritative for the version installed by the
-one-command installer. The older `7.1.4-stable` transaction
+one-command installer. The current stable release is
+[`6.18.65-1004-stable`](docs/releases/6.18.65-1004-stable.md):
+`6.18.65-1004-uconsole` with platform `0.1.27`.
+The older `7.1.4-stable` transaction
 (`7.1.4-1001-uconsole`, platform `0.1.20`) remains in the
 [release history](docs/releases/7.1.4-stable.md).
 
